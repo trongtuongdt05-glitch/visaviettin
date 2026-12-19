@@ -23,9 +23,10 @@ const serviceCopy=[
 serviceCopy[13]='Let us know whether you need a first passport, renewal or replacement and when you intend to travel.'
 serviceCopy[14]='We help hosts and visitors organise the intended travel dates, entry point and sponsor details.'
 if(en){
+ document.querySelectorAll('[data-uk]').forEach(el=>el.textContent=el.dataset.uk)
  document.documentElement.lang='en-GB'
  document.title='Visa Viettin | International visa services'
- const labels={'nav a':['Visas ⌄','Other services','About us','Visa guides','Contact'],'.lead small':['International visa services'],'.lead h1':['YOUR JOURNEY<br><em>WITH VIETTIN</em>'],'.lead p':['From your first document check to the final decision, Viettin helps you through each step of your visa application.'],'form button':['Find your destination　↗'],'.stamp':['VISA VIETTIN <span>✈</span> JAPAN'],'.stub div:first-child':['Featured destination<strong>Japan</strong>'],'.stats div':['<b>47</b>Destinations','<b>08</b>Other services','<b>1,400+</b>Visa guides'],'.stats a':['Explore　↓'],'#popular small':['Visa services'],'section h2':['Popular destinations','Other services','Visa guides'],'.row .more':['All destinations　→','All guides　→'],'footer h2':['Contact Visa Viettin'],'footer p':['Floor 6A, 348 Nguyen Thi Minh Khai, Ward 5, District 3, Ho Chi Minh City'],'footer .btn':['Chat on Zalo ↗'],'footer a:last-child':['Privacy policy']}
+ const labels={'nav a':['Visas ⌄','Other services','About us','Visa guides','Contact'],'.lead small':['International visa services'],'.lead h1':['YOUR JOURNEY<br><em>WITH VIETTIN</em>'],'.lead p':['From your first document check to the final decision, Viettin helps you through each step of your visa application.'],'form button':['Find your destination　↗'],'.stamp':['VISA VIETTIN <span>✈</span> JAPAN'],'.stub div:first-child':['Featured destination<strong>Japan</strong>'],'.stats div':['<b>47</b>Destinations','<b>08</b>Other services','<b>1,400+</b>Visa guides'],'.stats a':['Explore　↓'],'#popular small':['Visa services'],'section h2':['Popular destinations','Other services','Visa guides'],'.row .more':['All destinations　→','All guides　→']}
  for(const [s,values] of Object.entries(labels))document.querySelectorAll(s).forEach((el,i)=>el.innerHTML=values[i])
  document.querySelector('dialog button').ariaLabel='Close'
 }
