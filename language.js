@@ -25,10 +25,11 @@ serviceCopy[14]='We help hosts and visitors organise the intended travel dates, 
 if(en){
  document.querySelectorAll('[data-uk]').forEach(el=>el.textContent=el.dataset.uk)
  document.documentElement.lang='en-GB'
- document.title='Visa Viettin | International visa services'
- const labels={'nav a':['Visas ⌄','Other services','About us','Visa guides','Contact'],'.lead small':['International visa services'],'.lead h1':['YOUR JOURNEY<br><em>WITH VIETTIN</em>'],'.lead p':['From your first document check to the final decision, Viettin helps you through each step of your visa application.'],'form button':['Find your destination　↗'],'.stamp':['VISA VIETTIN <span>✈</span> JAPAN'],'.stub div:first-child':['Featured destination<strong>Japan</strong>'],'.stats div':['<b>47</b>Destinations','<b>08</b>Other services','<b>1,400+</b>Visa guides'],'.stats a':['Explore　↓'],'#popular small':['Visa services'],'section h2':['Popular destinations','Other services','Visa guides'],'.row .more':['All destinations　→','All guides　→']}
+ document.title=document.querySelector('.page-name h1')?.textContent+' | Visa VietTin'
+ if(!document.querySelector('.page-name'))document.title='Visa Viettin | International visa services'
+ const labels={'nav a':['Visas','Other services','About us','Visa guides','Contact'],'.lead small':['International visa services'],'.lead h1':['YOUR JOURNEY<br><em>WITH VIETTIN</em>'],'.lead p':['From your first document check to the final decision, Viettin helps you through each step of your visa application.'],'form button':['Find your destination　↗'],'.stamp':['VISA VIETTIN <span>✈</span> JAPAN'],'.stub div:first-child':['Featured destination<strong>Japan</strong>'],'.stats div':['<b>47</b>Destinations','<b>08</b>Other services','<b>1,400+</b>Visa guides'],'.stats a':['Explore　↓'],'#popular small':['Visa services'],'section h2':['Popular destinations','Other services','Visa guides'],'.row .more':['All destinations　→','All guides　→']}
  for(const [s,values] of Object.entries(labels))document.querySelectorAll(s).forEach((el,i)=>el.innerHTML=values[i])
- document.querySelector('dialog button').ariaLabel='Close'
+ if(document.querySelector('dialog button'))document.querySelector('dialog button').ariaLabel='Close'
 }
 function motion(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return

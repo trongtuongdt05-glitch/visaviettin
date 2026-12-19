@@ -1,1 +1,1 @@
-{"cleanUrls":true}
+{"framework":null,"buildCommand":"node build.cjs","outputDirectory":"dist","cleanUrls":true,"trailingSlash":false}
