@@ -8,3 +8,26 @@
 .hero.still .photo,.hero.still .ticket:after{animation-play-state:paused}
 @media(max-width:720px){.hero .photo{background-image:url(hero-mobile.webp);background-position:50% 46%}.hero:before{background:linear-gradient(180deg,#021f42bb 0%,#032447a8 39%,#00244436 62%,#011a38eb 100%),linear-gradient(90deg,#00274ea6,transparent)}#hero-motion{right:5%;bottom:130px;width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){#hero-motion{display:none}.hero .photo{animation:none}}
+
+/* Visa VietTin V13 */
+#hero-motion,#results .rs-pause{display:none!important}
+#results .rs-tools{gap:10px}
+:root{
+ --vt-jet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' transform='rotate(45 12 12)' d='M12 1c-1.1 0-1.8 1.6-1.8 3.4v4.2L2 14v2l8.2-2.6v5L7 21v1.5l5-1.3 5 1.3V21l-3.2-2.6v-5L22 16v-2l-8.2-5.4V4.4C13.8 2.6 13.1 1 12 1Z'/%3E%3C/svg%3E")
+}
+#popular .card b span,.ticket .stub>span{font-size:0}
+#popular .card b span::before,.ticket .stub>span::before{
+ content:"";display:block;width:22px;height:22px;background:currentColor;
+ -webkit-mask:var(--vt-jet) center/contain no-repeat;mask:var(--vt-jet) center/contain no-repeat
+}
+.ticket .stub>span::before{width:29px;height:29px}
+#other .links .service::after{
+ content:"";background:white var(--vt-jet) center/20px 20px no-repeat;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230665b5' transform='rotate(45 12 12)' d='M12 1c-1.1 0-1.8 1.6-1.8 3.4v4.2L2 14v2l8.2-2.6v5L7 21v1.5l5-1.3 5 1.3V21l-3.2-2.6v-5L22 16v-2l-8.2-5.4V4.4C13.8 2.6 13.1 1 12 1Z'/%3E%3C/svg%3E")
+}
+#other .links .service:hover::after,#other .links .service:focus-visible::after{background-color:#065bad;background-image:var(--vt-jet)}
+#popular .card:hover b span,#other .links .service:hover::after{rotate:0deg;transform:translate(2px,-2px)}
+@media(max-width:680px){
+ #popular .card b span::before{width:17px;height:17px}
+ #other .links .service::after{background-size:16px 16px}
+}
