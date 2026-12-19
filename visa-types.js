@@ -79,3 +79,15 @@ options.forEach(([name,desc,path],i)=>{
 get('.docs-status button').onclick=()=>{selected[active].clear();root.querySelectorAll('input').forEach(x=>x.checked=false);update()}
 select(0)
 })()
+;(()=>{
+const hero=document.querySelector('.hero'),control=document.getElementById('hero-motion')
+if(!hero||!control)return
+function update(){
+ const stopped=hero.classList.contains('still')
+ control.textContent=stopped?'▶':'Ⅱ'
+ control.title=document.documentElement.lang==='vi'?(stopped?'Tiếp tục chuyển động nền':'Tạm dừng chuyển động nền'):(stopped?'Play background motion':'Pause background motion')
+ control.setAttribute('aria-label',control.title)
+}
+control.onclick=()=>{hero.classList.toggle('still');update()}
+control.hidden=false;update()
+})()

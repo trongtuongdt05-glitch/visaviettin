@@ -1,0 +1,10 @@
+.hero .photo{background:#103354 url(hero-ny.webp) center 48%/cover no-repeat;filter:none;animation:city-view 24s ease-in-out infinite alternate;transform-origin:58% 45%}
+.hero:before{background:linear-gradient(90deg,#021d3aed 0%,#042951c9 28%,#042e5766 54%,#05336b26 88%),linear-gradient(0deg,#021e40f7 0%,#021e4059 27%,transparent 54%,#07284936 100%)}
+.hero .lead{text-shadow:0 2px 14px #00244869}
+.hero .stats{color:#fff;text-shadow:0 2px 8px #002049}
+@keyframes city-view{from{transform:scale(1)}to{transform:scale(1.075) translate(-.65%,.5%)}}
+#hero-motion{position:absolute;right:1.7%;bottom:26px;width:35px;height:35px;border:1px solid #ffffff73;border-radius:50%;background:#052f588f;color:#fff;font-size:14px;line-height:1}
+#hero-motion:hover{background:#0265b4}
+.hero.still .photo,.hero.still .ticket:after{animation-play-state:paused}
+@media(max-width:720px){.hero .photo{background-image:url(hero-mobile.webp);background-position:50% 46%}.hero:before{background:linear-gradient(180deg,#021f42bb 0%,#032447a8 39%,#00244436 62%,#011a38eb 100%),linear-gradient(90deg,#00274ea6,transparent)}#hero-motion{right:5%;bottom:130px;width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){#hero-motion{display:none}.hero .photo{animation:none}}
