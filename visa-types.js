@@ -1,20 +1,19 @@
 ;(()=>{
 const L=(vi,en)=>document.documentElement.lang==='en-GB'?en:vi
-const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
 const options=[
-[L('Visa du lịch','Tourist visa'),L('Khám phá, nghỉ dưỡng','Holidays and sightseeing'),'M3 8h18v13H3z M8 8V4h8v4 M7 9v11M17 9v11',L('Lịch trình du lịch','Travel plans'),[
+[L('Visa du lịch','Tourist visa'),L('Khám phá, nghỉ dưỡng','Holidays and sightseeing'),'travel.webp',L('Lịch trình du lịch','Travel plans'),[
  L('Lịch trình dự kiến theo ngày và thành phố','Proposed dates and cities'),
  L('Thông tin nơi lưu trú và phương án di chuyển','Accommodation and transport plans'),
  L('Dự toán chi phí và người chi trả cho chuyến đi','Estimated expenses and who will cover them')]],
-[L('Visa công tác','Business visa'),L('Gặp đối tác, dự hội nghị','Meetings and conferences'),'M2 7h20v14H2z M8 7V3h8v4 M2 11l10 4 10-4 M12 13v4',L('Mục đích công tác','Business purpose'),[
+[L('Visa công tác','Business visa'),L('Gặp đối tác, dự hội nghị','Meetings and conferences'),'business.webp',L('Mục đích công tác','Business purpose'),[
  L('Thư mời của đối tác hoặc xác nhận tham dự sự kiện','Invitation from the host or event registration'),
  L('Quyết định cử đi công tác và lịch làm việc','Assignment letter and business itinerary'),
  L('Xác nhận bên chịu chi phí đi lại, lưu trú','Details of who pays for travel and accommodation')]],
-[L('Visa thăm thân','Family visit visa'),L('Thăm người thân ở nước ngoài','Visiting relatives abroad'),'M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M3 21v-2a8 6 0 0 1 12-5 M18 15c-4-4-7 1 0 6 7-5 4-10 0-6',L('Người mời và quan hệ gia đình','Host and family relationship'),[
+[L('Visa thăm thân','Family visit visa'),L('Thăm người thân ở nước ngoài','Visiting relatives abroad'),'family.webp',L('Người mời và quan hệ gia đình','Host and family relationship'),[
  L('Thư mời ghi thời gian, địa chỉ và thông tin liên hệ','Invitation with dates, address and contact details'),
  L('Giấy tờ thể hiện quan hệ với người mời, như giấy khai sinh','Evidence of relationship, such as a birth certificate'),
  L('Thông tin cư trú và cam kết hỗ trợ của người mời nếu có','Host residence information and any sponsorship details')]],
-[L('Visa du học','Student visa'),L('Theo học tại trường nước ngoài','Studying abroad'),'M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v8',L('Nhập học và khóa học','Admission and course'),[
+[L('Visa du học','Student visa'),L('Theo học tại trường nước ngoài','Studying abroad'),'study.webp',L('Nhập học và khóa học','Admission and course'),[
  L('Thư mời nhập học hoặc xác nhận của trường theo hướng dẫn của nước đến','Admission letter or enrolment confirmation as specified by the destination'),
  L('Thông tin khóa học, học phí và ngày khai giảng','Course details, fees and start date'),
  L('Xác nhận học bổng hoặc thông tin người tài trợ nếu có','Scholarship confirmation or sponsor information, if applicable')]]
@@ -69,10 +68,10 @@ function select(i){
  })
  update()
 }
-options.forEach(([name,desc,path],i)=>{
+options.forEach(([name,desc,photo],i)=>{
  const b=document.createElement('button')
  b.type='button';b.setAttribute('aria-controls','docs-items')
- b.innerHTML=icon(path)+'<strong>'+name+'</strong><span>'+desc+'</span>'
+ b.innerHTML='<div class="purpose-photo"><img src="'+photo+'" alt="" loading="lazy" decoding="async" width="960" height="600"></div><strong>'+name+'</strong><span>'+desc+'</span>'
  b.onclick=()=>{select(i);if(matchMedia('(max-width:680px)').matches)get('.docs-box').scrollIntoView({block:'nearest'})}
  get('.types-row').append(b)
 })
