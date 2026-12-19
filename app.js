@@ -14,6 +14,9 @@ $('#menu').onclick=()=>$('nav').classList.toggle('open')
 $('nav').onclick=()=>$('nav').classList.remove('open')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').trim()
 function add(parent,tag,text,cls='',key=''){
+if (/^h[1-6]$/.test(tag) || parent.classList.contains('toc') || cls==='item' || parent.id==='news') {
+ text=text.replace(/^([\s\d.():–—\-•“"'«]*)(\p{L})/u,(_,prefix,letter)=>prefix+letter.toLocaleUpperCase('vi-VN'))
+}
 let e=document.createElement(tag);e.textContent=text;e.className=cls;if(key)e.href='#'+key;parent.append(e);return e
 }
 let query=''
