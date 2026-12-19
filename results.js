@@ -12,18 +12,17 @@ const root=document.createElement('section')
 root.id='results'
 document.getElementById('other').after(root)
 root.innerHTML=`<div class="rs-top"><div><small>Visa Viettin</small><h2>${t('Kết quả hồ sơ thực tế','Client documents')}</h2><p>${t('Chọn loại hồ sơ và nhấn vào ảnh để xem chi tiết.','Filter by document type and select a photo to view it in detail.')}</p></div>
-<div class="rs-tools"><button aria-label="${t('Ảnh trước','Previous')}">‹</button><button class="rs-pause"></button><button aria-label="${t('Ảnh tiếp','Next')}">›</button></div></div>
+</div>
 <div class="rs-filters"></div><div class="rs-track"></div>`
 const viewer=document.createElement('dialog')
 viewer.id='rs-view'
 viewer.innerHTML=`<div class="rs-head"><strong></strong><button aria-label="${t('Đóng','Close')}">×</button></div><div class="rs-stage"><img alt=""></div><div class="rs-bottom"><button aria-label="${t('Trước','Previous')}">‹</button><span></span><button class="rs-zoom">＋</button><button aria-label="${t('Tiếp','Next')}">›</button></div>`
 document.body.append(viewer)
 const track=root.querySelector('.rs-track'),filters=root.querySelector('.rs-filters')
-const [prev,pause,next]=root.querySelectorAll('.rs-tools button')
 const [close,back,zoom,forward]=viewer.querySelectorAll('button')
 const photo=viewer.querySelector('img'),stage=viewer.querySelector('.rs-stage')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-let shown=data,at=0,paused=reduce,hover=false,timer,visible=true,touch=false
+let shown=data,at=0,visible=true
 function show(i){
  at=(i+shown.length)%shown.length
  const [n,,title,detail]=shown[at]
@@ -56,7 +55,7 @@ function render(group){
  })
  layout()
 }
-let x=0,cycle=0,step=0,frame=0,last=0,glide=null,drag=null,moved=false
+let x=0,cycle=0,step=0,frame=0,last=0,drag=null,moved=false
 const viewport=document.createElement('div')
 viewport.className='rs-window'
 track.before(viewport);viewport.append(track)
@@ -66,7 +65,7 @@ function paint(){
  track.style.transform='translate3d('+(-x)+'px,0,0)'
 }
 function layout(){
- cancelAnimationFrame(frame);frame=0;glide=null
+ cancelAnimationFrame(frame);frame=0
  track.querySelectorAll('[data-copy]').forEach(c=>c.remove())
  const gap=parseFloat(getComputedStyle(track).columnGap)||0
  step=track.firstElementChild.getBoundingClientRect().width+gap
@@ -80,42 +79,34 @@ function layout(){
 function tick(now){
  frame=0
  const dt=Math.min(50,now-last);last=now
- if(glide){
- const f=Math.min(1,(now-glide.time)/390)
- x=glide.start+glide.delta*(1-(1-f)**3)
- if(f===1)glide=null
- }else x+=speed*dt/1000
+ x+=speed*dt/1000
  paint();schedule()
 }
 function schedule(){
- const run=cycle&&!drag&&visible&&!document.hidden&&!document.querySelector('dialog[open]')&&(glide||(!paused&&!hover&&!track.querySelector(':focus-visible')))
+ const run=cycle&&!drag&&visible&&!document.hidden&&!document.querySelector('dialog[open]')&&!reduce&&!track.querySelector(':focus-visible')
  if(run&&!frame)frame=requestAnimationFrame(tick)
  if(!run&&frame){cancelAnimationFrame(frame);frame=0}
 }
-function move(dir){
- if(!cycle)return
- if(reduce){x+=dir*step;paint();return}
- glide={time:performance.now(),start:x,delta:step*dir};sync()
-}
 function sync(){
- root.querySelector('.rs-tools').hidden=!cycle
- pause.textContent=paused?t('▷  Tiếp tục','▷  Play'):t('Ⅱ  Tạm dừng','Ⅱ  Pause')
  last=performance.now();schedule()
 }
-track.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;sync()}}
-track.onpointerleave=()=>{hover=false;sync()}
 track.onpointerdown=e=>{
  moved=false
- if(!cycle||e.button!==0)return
- glide=null;drag={id:e.pointerId,start:e.clientX,x};sync()
+ if(!cycle||e.button!==0||drag)return
+ e.target.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,start:e.clientX,x};sync()
 }
 track.onpointermove=e=>{
  if(!drag||drag.id!==e.pointerId)return
  const d=drag.start-e.clientX
  if(!moved&&Math.abs(d)<6)return
- moved=true;track.setPointerCapture(e.pointerId);x=drag.x+d;paint()
+ moved=true;x=drag.x+d;paint()
 }
-track.onpointerup=track.onpointercancel=()=>{drag=null;sync()}
+function release(e){
+ if(drag&&(!e||drag.id===e.pointerId)){drag=null;sync()}
+}
+track.onpointerup=track.onpointercancel=track.onlostpointercapture=release
+window.addEventListener('blur',()=>release())
 track.addEventListener('click',e=>{if(moved&&e.detail){e.preventDefault();e.stopPropagation()}moved=false},true)
 track.onfocusin=e=>{
  if(cycle&&e.target.matches(':focus-visible')){x=Array.from(track.children).indexOf(e.target)*step;paint()}
@@ -128,8 +119,6 @@ groups.forEach((label,i)=>{
  const b=document.createElement('button');b.textContent=label
  b.onclick=()=>render(i);filters.append(b)
 })
-prev.onclick=()=>{move(-1);sync()};next.onclick=()=>{move(1);sync()}
-pause.onclick=()=>{paused=!paused;glide=null;sync()}
 render(0)
 window.addEventListener('resize',layout)
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(root)
