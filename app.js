@@ -40,9 +40,9 @@ if(i>=24&&i<=29||i===37||i===38){
 const guides=['South Korean visa application process','Documents for a South Korean visa','Preparing your South Korean visa application']
 if(en)Object.keys(posts).slice(0,3).forEach((key,i)=>posts[key][0]=guides[i])
 Object.keys(posts).slice(0,3).forEach(k=>add($('#news'),'a',posts[k][0],'',k))
-;[['nhat-ban','31.webp','JP'],['han-quoc','28.webp','KR'],['trung-quoc','06.jpg','CN'],['my','07.jpg','US']].forEach(([slug,img,flag])=>{
+;[['nhat-ban','japan-hd.webp','JP'],['han-quoc','korea-hd.webp','KR'],['trung-quoc','china-hd.webp','CN'],['my','usa-hd.webp','US']].forEach(([slug,img,flag])=>{
 let a=add($('.grid'),'a','','card','visa-'+slug)
-add(a,'img','').src=img;const badge=add(a,'i','')
+const cover=add(a,'img','');cover.loading='lazy';cover.decoding='async';cover.alt=visa['visa-'+slug];cover.src=img;const badge=add(a,'i','')
 const pic=add(badge,'img','');pic.src=flag.toLowerCase()+'.png';pic.alt=''
 add(badge,'span',flag);add(add(a,'b',visa['visa-'+slug]),'span','↗')
 })
